@@ -359,4 +359,4 @@ def test_checking_report_add_file(sample_for_checking: Path, capsys):
     check = checking(sample_for_checking)
     check_report(check, sample_for_checking)
     msgs = capsys.readouterr().out
-    
+    print(msgs)
