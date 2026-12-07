@@ -359,4 +359,40 @@ def test_checking_report_add_file(sample_for_checking: Path, capsys):
     check = checking(sample_for_checking)
     check_report(check, sample_for_checking)
     msgs = capsys.readouterr().out
-    print(msgs)
+    msgs = msgs.split("\n")[0:-1]
+    assert msgs[1] == "Noticed a change!!!"
+    assert msgs[3] == f"The Contents of the {str(sample_for_checking)} has been changed!!"
+    assert msgs[5] == f"The Size of the {str(sample_for_checking)} has been changed!!"
+    assert msgs[7] == f"The dir of the {str(sample_for_checking)} has been changed!!"
+    assert msgs[9] == f"The {str(sample_for_checking / "ccc.txt")} has been Added!!!"
+
+def test_checking_report_delete_file(sample_for_checking: Path, capsys):
+    Path(sample_for_checking / "aaa.txt").unlink()
+    check = checking(sample_for_checking)
+    check_report(check, sample_for_checking)
+    msgs = capsys.readouterr().out
+    msgs = msgs.split("\n")[0:-1]
+    assert msgs[1] == "Noticed a change!!!"
+    assert msgs[3] == f"The Contents of the {str(sample_for_checking)} has been changed!!"
+    assert msgs[5] == f"The Size of the {str(sample_for_checking)} has been changed!!"
+    assert msgs[7] == f"The dir of the {str(sample_for_checking)} has been changed!!"
+    assert msgs[9] == f"The {str(sample_for_checking / "aaa.txt")} has been Deleted!!!"
+
+def test_checking_report_rename_file(sample_for_checking: Path, capsys):
+    Path(sample_for_checking / "aaa.txt").rename(sample_for_checking / "abc.txt")
+    check = checking(sample_for_checking)
+    check_report(check, sample_for_checking)
+    msgs = capsys.readouterr().out
+    msgs = msgs.split("\n")[0:-1]
+    assert msgs[1] == "Noticed a change!!!"
+    assert msgs[3] == f"The Contents of the {str(sample_for_checking)} has been changed!!"
+    assert msgs[5] == f"The dir of the {str(sample_for_checking)} has been changed!!"
+    assert msgs[7] == f"The {str(sample_for_checking / "aaa.txt")} has been Deleted!!!"
+    assert msgs[9] == f"The {str(sample_for_checking / "abc.txt")} has been Added!!!"
+
+def test_checking_report_no_changes(sample_for_checking: Path, capsys):
+    check = checking(sample_for_checking)
+    check_report(check, sample_for_checking)
+    msgs = capsys.readouterr().out
+    msgs = msgs.split("\n")[0:-1]
+    assert msgs[1] == "No changes were noticed"
