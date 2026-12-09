@@ -396,3 +396,24 @@ def test_checking_report_no_changes(sample_for_checking: Path, capsys):
     msgs = capsys.readouterr().out
     msgs = msgs.split("\n")[0:-1]
     assert msgs[1] == "No changes were noticed"
+
+def test_banner_printer_count_2(capsys):
+    msg = "Test number 1"
+    banner_printer(msg)
+    msgs = capsys.readouterr().out
+    msgs = msgs.split("\n")[0:-1]
+    assert msgs[0] == len(msg) * '-'
+    assert msgs[1] == msg
+    assert msgs[2] == len(msg) * '-'
+
+def test_banner_printer_count_1(capsys):
+    msg = "Test number 2"
+    banner_printer(msg, 1)
+    msgs = capsys.readouterr().out
+    msgs = msgs.split("\n")[0:-1]
+    assert msgs[0] == msg
+    assert msgs[1] == len(msg) * '-'
+    banner_printer(msg, 0)
+    msgs = capsys.readouterr().out
+    msgs = msgs.split("\n")[0:-1]
+    assert msgs == []

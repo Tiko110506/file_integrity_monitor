@@ -165,8 +165,8 @@ def checking(d: Path):
 						new_hash = dict()
 						for key in hashes:
 							if key != "contents":
-								splited_key = key.split("_")
-								new_hash[f"{splited_key[0].capitalize()} {splited_key[1]}"] = hashes[key]
+								splitted_key = key.split("_")
+								new_hash[f"{splitted_key[0].capitalize()} {splitted_key[1]}"] = hashes[key]
 						for key in main_hash:
 							if main_hash[key] != new_hash.get(key):
 								check_info[key] = False
@@ -176,8 +176,8 @@ def checking(d: Path):
 						new_hash = dict()
 						for key in hashes:
 							if key != "contents":
-								splited_key = key.split("_")
-								new_hash[f"{splited_key[0].capitalize()} {splited_key[1]}"] = hashes[key]
+								splitted_key = key.split("_")
+								new_hash[f"{splitted_key[0].capitalize()} {splitted_key[1]}"] = hashes[key]
 						for key in main_hash:
 							if main_hash[key] != new_hash.get(key):
 								check_info[key] = False
@@ -242,9 +242,9 @@ def check_report(check_info: dict, d: Path):
 			for i in range(0, len(dir_contents)):
 				for key in dir_contents[i]:
 					if not dir_contents[i][key]:
-						splited_key = key.split("_")
+						splitted_key = key.split("_")
 						rel_name = dir_contents[i]["name"]
-						banner_printer(f"The {splited_key[0].capitalize()} of the {str(d)}/{rel_name} has been changed!!", count = 1)
+						banner_printer(f"The {splitted_key[0].capitalize()} of the {str(d)}/{rel_name} has been changed!!", count = 1)
 			for key in check_info:
 				if key == "deleted" or key == "added":
 					for obj in check_info[key]:
